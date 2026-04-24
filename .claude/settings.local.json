@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cp ~/Downloads/samurai-sword.jpg ~/Desktop/web-agency/images/)",
+      "Bash(cp ~/Downloads/samurai-petals.jpg ~/Desktop/web-agency/images/)",
+      "Bash(cp ~/Downloads/samurai-fire.jpg ~/Desktop/web-agency/images/)",
+      "Bash(cp ~/Downloads/samurai-moon.jpg ~/Desktop/web-agency/images/)",
+      "Bash(cp ~/Downloads/samurai-sword.jpg.png ~/Desktop/web-agency/images/samurai-sword.png)",
+      "Bash(cp ~/Downloads/samurai-moon.png ~/Desktop/web-agency/images/)",
+      "Bash(npx serve *)"
+    ]
+  }
+}

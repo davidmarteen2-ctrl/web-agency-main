@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Samurai Jack Martial Arts Academy</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Splitting CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/splitting/dist/splitting.min.css">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ══ LOADER ══════════════════════════════ -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-brand">SAMURAI JACK</div>
+      <div class="loader-sub">MARTIAL ARTS ACADEMY</div>
+      <div class="loader-track">
+        <div class="loader-fill"></div>
+        <div class="loader-glow"></div>
+      </div>
+      <div class="loader-pct">0%</div>
+    </div>
+  </div>
+
+  <!-- ══ CURSOR — 3 layers ══════════════════ -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-label"><span>TRAIN</span></div>
+  <div id="cursor-ring"></div>
+
+<!-- ══ SCROLL PROGRESS ═════════════════════ -->
+  <div id="progress-wrap">
+    <div id="progress-fill"></div>
+    <div id="progress-dot"></div>
+  </div>
+
+  <!-- ══ HEADER ══════════════════════════════ -->
+  <header id="header">
+    <a class="logo" href="#">SAMURAI JACK</a>
+    <nav class="nav">
+      <a href="#"><span class="nf"><span>Disciplines</span><span>Disciplines</span></span></a>
+      <a href="#"><span class="nf"><span>The Path</span><span>The Path</span></span></a>
+      <a href="#"><span class="nf"><span>Tiers</span><span>Tiers</span></span></a>
+      <a href="#"><span class="nf"><span>Enroll</span><span>Enroll</span></span></a>
+    </nav>
+    <a href="#" class="nav-cta">Enroll Now →</a>
+  </header>
+
+  <!-- ══ HERO ════════════════════════════════ -->
+  <section id="hero">
+
+    <div class="hero-bg">
+      <img class="hero-img" src="images/samurai-sword.png" alt="Samurai Warrior">
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="hero-content">
+      <h1 class="hero-headline">
+        <span class="hero-line" data-splitting>TRAIN LIKE</span>
+        <div class="hero-line-row">
+          <span class="hero-line" data-splitting>A</span>
+          <span class="hero-line hero-line--crimson" data-splitting>WARRIOR</span>
+        </div>
+      </h1>
+      <a href="#" class="hero-cta">Enroll Now →</a>
+    </div>
+
+    <!-- Rotating SCROLL ring -->
+    <div class="scroll-indicator">
+      <div class="scroll-ring">
+        <svg viewBox="0 0 100 100">
+          <defs>
+            <path id="rp" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/>
+          </defs>
+          <text>
+            <textPath href="#rp" startOffset="0%">SCROLL · SCROLL · SCROLL · </textPath>
+          </text>
+        </svg>
+      </div>
+      <span class="scroll-arrow">↓</span>
+    </div>
+
+  </section>
+
+  <!-- ══ MARQUEE BELT ══════════════════════════ -->
+  <section id="marquee-belt">
+    <div class="mq-track">
+      <div class="mq-inner">
+        <span>SAMURAI JACK</span><i>·</i>
+        <span>ONE DOJO</span><i>·</i>
+        <span>ALL ARTS</span><i>·</i>
+        <span>DISCIPLINE</span><i>·</i>
+        <span>HONOR</span><i>·</i>
+        <span>STRENGTH</span><i>·</i>
+        <span>SAMURAI JACK</span><i>·</i>
+        <span>ONE DOJO</span><i>·</i>
+        <span>ALL ARTS</span><i>·</i>
+        <span>DISCIPLINE</span><i>·</i>
+        <span>HONOR</span><i>·</i>
+        <span>STRENGTH</span><i>·</i>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ D1: KARATE ════════════════════════════ -->
+  <section class="disc-section" id="d-karate" style="--accent:#C8102E" data-accent="#C8102E">
+    <video class="disc-video" src="videos/karate.mp4" autoplay muted loop playsinline></video>
+    <div class="disc-video-overlay"></div>
+    <div class="disc-text">
+      <div class="disc-meta">
+        <span class="disc-num" data-splitting>01</span>
+        <h2 class="disc-name" data-splitting>KARATE</h2>
+      </div>
+      <p class="disc-challenge">Do you have the precision to land a single perfect strike?</p>
+    </div>
+    <div class="disc-line"></div>
+    <span class="disc-bg-num" aria-hidden="true">01</span>
+  </section>
+
+  <!-- ══ D2: BJJ ═══════════════════════════════ -->
+  <section class="disc-section" id="d-bjj" style="--accent:#C9A84C" data-accent="#C9A84C">
+    <video class="disc-video" src="videos/bjj.mp4" autoplay muted loop playsinline></video>
+    <div class="disc-video-overlay"></div>
+    <div class="disc-text">
+      <div class="disc-meta">
+        <span class="disc-num" data-splitting>02</span>
+        <h2 class="disc-name" data-splitting>BJJ</h2>
+      </div>
+      <p class="disc-challenge">Can you stay calm when the ground becomes your battlefield?</p>
+    </div>
+    <div class="disc-line"></div>
+    <span class="disc-bg-num" aria-hidden="true">02</span>
+  </section>
+
+  <!-- ══ D3: MUAY THAI ═════════════════════════ -->
+  <section class="disc-section" id="d-muay" style="--accent:#FFFFFF" data-accent="#FFFFFF">
+    <video class="disc-video" src="videos/muay-thai.mp4" autoplay muted loop playsinline></video>
+    <div class="disc-video-overlay"></div>
+    <div class="disc-text">
+      <div class="disc-meta">
+        <span class="disc-num" data-splitting>03</span>
+        <h2 class="disc-name" data-splitting>MUAY THAI</h2>
+      </div>
+      <p class="disc-challenge">Eight limbs. One weapon. Are you ready to use them all?</p>
+    </div>
+    <div class="disc-line"></div>
+    <span class="disc-bg-num" aria-hidden="true">03</span>
+  </section>
+
+  <!-- ══ D4: KRAV MAGA ═════════════════════════ -->
+  <section class="disc-section" id="d-krav" style="--accent:#FF4500" data-accent="#FF4500">
+    <video class="disc-video" src="videos/krav-maga.mp4" autoplay muted loop playsinline></video>
+    <div class="disc-video-overlay"></div>
+    <div class="disc-text">
+      <div class="disc-meta">
+        <span class="disc-num" data-splitting>04</span>
+        <h2 class="disc-name" data-splitting>KRAV MAGA</h2>
+      </div>
+      <p class="disc-challenge">The street has no rules. Do you?</p>
+    </div>
+    <div class="disc-line"></div>
+    <span class="disc-bg-num" aria-hidden="true">04</span>
+  </section>
+
+  <!-- ══ D5: IAIDO ══════════════════════════════ -->
+  <section class="disc-section" id="d-iaido" style="--accent:#4A90D9" data-accent="#4A90D9">
+    <video class="disc-video" src="videos/iaido.mp4" autoplay muted loop playsinline></video>
+    <div class="disc-video-overlay"></div>
+    <div class="disc-text">
+      <div class="disc-meta">
+        <span class="disc-num" data-splitting>05</span>
+        <h2 class="disc-name" data-splitting>IAIDO</h2>
+      </div>
+      <p class="disc-challenge">The blade is drawn once. Will yours find its mark?</p>
+    </div>
+    <div class="disc-line"></div>
+    <span class="disc-bg-num" aria-hidden="true">05</span>
+  </section>
+
+  <!-- ══ SECTION 3: THE PATH ══════════════════ -->
+  <section class="path-section">
+
+    <!-- Card 1 — BOOK YOUR FREE TRIAL -->
+    <div class="path-card path-card-1">
+      <div class="path-card-img path-card-1-img" style="background-image:url('images/samurai-petals.jpg')"></div>
+      <div class="path-card-overlay"></div>
+      <div class="path-content">
+        <span class="path-eyebrow">— STEP 01</span>
+        <h2 class="path-title">BOOK YOUR FREE TRIAL</h2>
+        <p class="path-desc">Walk in. No commitment. No pressure. Just you on the mat for the first time.</p>
+      </div>
+    </div>
+
+    <!-- Card 2 — MEET YOUR SENSEI -->
+    <div class="path-card path-card-2">
+      <div class="path-card-img path-card-2-img" style="background-image:url('images/samurai-fire.jpg')"></div>
+      <div class="path-card-overlay"></div>
+      <div class="path-content">
+        <span class="path-eyebrow">— STEP 02</span>
+        <h2 class="path-title">MEET YOUR SENSEI</h2>
+        <p class="path-desc">Train with a master who has dedicated their life to the art. Learn who you are.</p>
+      </div>
+    </div>
+
+    <!-- Card 3 — CHOOSE YOUR PATH -->
+    <div class="path-card path-card-3">
+      <div class="path-card-img path-card-3-img" style="background-image:url('images/samurai-moon.png')"></div>
+      <div class="path-card-overlay"></div>
+      <div class="path-content">
+        <span class="path-eyebrow">— STEP 03</span>
+        <h2 class="path-title">CHOOSE YOUR PATH</h2>
+        <p class="path-desc">Pick the discipline that calls to you. Student or Black Belt — the path is yours.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══ SECTION 4: TESTIMONIALS ════════════ -->
+  <section id="testimonials">
+    <div class="testi-inner">
+
+      <h2 class="testi-title" data-splitting>WHAT WARRIORS SAY</h2>
+
+      <div class="testi-stage">
+        <div class="testi-stack">
+
+          <!-- Card 1 -->
+          <div class="testi-card">
+            <div>
+              <div class="testi-quote-mark">"</div>
+              <p class="testi-text">I walked in a beginner. I walked out a warrior. This dojo changed everything for me.</p>
+            </div>
+            <div>
+              <div class="testi-divider"></div>
+              <p class="testi-name">James O.</p>
+              <p class="testi-meta">London &nbsp;·&nbsp; Karate</p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="testi-card">
+            <div>
+              <div class="testi-quote-mark">"</div>
+              <p class="testi-text">The discipline I learned here did not stay on the mat. It changed how I live my entire life.</p>
+            </div>
+            <div>
+              <div class="testi-divider"></div>
+              <p class="testi-name">Amara K.</p>
+              <p class="testi-meta">Lagos &nbsp;·&nbsp; BJJ</p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="testi-card">
+            <div>
+              <div class="testi-quote-mark">"</div>
+              <p class="testi-text">Best decision I ever made for my kids. They are focused, confident and respectful now.</p>
+            </div>
+            <div>
+              <div class="testi-divider"></div>
+              <p class="testi-name">Ryan M.</p>
+              <p class="testi-meta">Toronto &nbsp;·&nbsp; Muay Thai</p>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="testi-card">
+            <div>
+              <div class="testi-quote-mark">"</div>
+              <p class="testi-text">The only dojo that teaches the real code. Not just fighting — the whole warrior mindset.</p>
+            </div>
+            <div>
+              <div class="testi-divider"></div>
+              <p class="testi-name">Yuki T.</p>
+              <p class="testi-meta">Tokyo &nbsp;·&nbsp; Iaido</p>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="testi-card">
+            <div>
+              <div class="testi-quote-mark">"</div>
+              <p class="testi-text">Three months in and I am already unrecognisable. Body and mind completely transformed.</p>
+            </div>
+            <div>
+              <div class="testi-divider"></div>
+              <p class="testi-name">Marcus B.</p>
+              <p class="testi-meta">Dubai &nbsp;·&nbsp; Krav Maga</p>
+            </div>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="testi-card">
+            <div>
+              <div class="testi-quote-mark">"</div>
+              <p class="testi-text">I came for the fitness. I stayed for the family. Best community I have ever been part of.</p>
+            </div>
+            <div>
+              <div class="testi-divider"></div>
+              <p class="testi-name">Sarah L.</p>
+              <p class="testi-meta">New York &nbsp;·&nbsp; Muay Thai</p>
+            </div>
+          </div>
+
+        </div><!-- /.testi-stack -->
+      </div><!-- /.testi-stage -->
+
+      <div class="testi-dots">
+        <span class="testi-dot"></span>
+        <span class="testi-dot"></span>
+        <span class="testi-dot"></span>
+        <span class="testi-dot"></span>
+        <span class="testi-dot"></span>
+        <span class="testi-dot"></span>
+      </div>
+
+    </div><!-- /.testi-inner -->
+  </section>
+
+  <!-- ══ SECTION 5: MEMBERSHIP TIERS ═════════ -->
+  <section id="tiers">
+    <div class="tiers-inner">
+
+      <h2 class="tiers-title" data-splitting>CHOOSE YOUR PATH</h2>
+      <p class="tiers-sub">Two paths. One destination. Mastery.</p>
+
+      <div class="tiers-stage">
+        <div class="tiers-stack">
+
+          <!-- Card 1 — STUDENT -->
+          <div class="tiers-card tiers-card-1">
+            <div class="tiers-accent-bar" style="background:#C8102E"></div>
+            <div class="tiers-card-body">
+              <div class="tiers-card-top">
+                <!-- Belt icon -->
+                <svg class="tiers-icon" width="60" height="60" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+                  <rect x="4" y="24" width="52" height="12" rx="6" fill="white"/>
+                  <rect x="22" y="14" width="16" height="32" rx="3" fill="white" opacity="0.85"/>
+                  <rect x="4" y="27" width="52" height="6" rx="3" fill="white" opacity="0.4"/>
+                </svg>
+                <p class="tiers-plan" style="color:#FFFFFF">STUDENT</p>
+              </div>
+              <div class="tiers-pricing">
+                <span class="tiers-price">$97</span>
+                <span class="tiers-period">/month</span>
+              </div>
+              <div class="tiers-rule" style="background:rgba(255,255,255,0.08)"></div>
+              <ul class="tiers-features">
+                <li><span class="tiers-bullet" style="background:#C8102E"></span>Access to 3 disciplines</li>
+                <li><span class="tiers-bullet" style="background:#C8102E"></span>Beginner and intermediate classes</li>
+                <li><span class="tiers-bullet" style="background:#C8102E"></span>Community events and sparring</li>
+                <li><span class="tiers-bullet" style="background:#C8102E"></span>Locker room access</li>
+                <li><span class="tiers-bullet" style="background:#C8102E"></span>Monthly progress assessment</li>
+              </ul>
+              <a href="#" class="tiers-cta" style="background:#C8102E;color:#FFFFFF">START TRAINING</a>
+            </div>
+          </div>
+
+          <!-- Card 2 — BLACK BELT -->
+          <div class="tiers-card tiers-card-2" style="background:#1a1a0a">
+            <div class="tiers-badge">MOST POPULAR</div>
+            <div class="tiers-accent-bar" style="background:#C9A84C"></div>
+            <div class="tiers-card-body">
+              <div class="tiers-card-top">
+                <!-- Gold belt icon -->
+                <svg class="tiers-icon" width="60" height="60" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+                  <rect x="4" y="24" width="52" height="12" rx="6" fill="#C9A84C"/>
+                  <rect x="22" y="14" width="16" height="32" rx="3" fill="#C9A84C" opacity="0.85"/>
+                  <rect x="4" y="27" width="52" height="6" rx="3" fill="#C9A84C" opacity="0.4"/>
+                  <!-- Black bar across belt -->
+                  <rect x="4" y="28" width="52" height="4" rx="2" fill="#111111" opacity="0.5"/>
+                </svg>
+                <p class="tiers-plan" style="color:#C9A84C">BLACK BELT</p>
+              </div>
+              <div class="tiers-pricing">
+                <span class="tiers-price">$197</span>
+                <span class="tiers-period">/month</span>
+              </div>
+              <div class="tiers-rule" style="background:rgba(201,168,76,0.2)"></div>
+              <ul class="tiers-features">
+                <li><span class="tiers-bullet" style="background:#C9A84C"></span>All 5 disciplines unlimited</li>
+                <li><span class="tiers-bullet" style="background:#C9A84C"></span>Personal coaching sessions</li>
+                <li><span class="tiers-bullet" style="background:#C9A84C"></span>Priority mat time</li>
+                <li><span class="tiers-bullet" style="background:#C9A84C"></span>Members only seminars</li>
+                <li><span class="tiers-bullet" style="background:#C9A84C"></span>Belt grading included</li>
+                <li><span class="tiers-bullet" style="background:#C9A84C"></span>Everything in Student</li>
+              </ul>
+              <a href="#" class="tiers-cta" style="background:#C9A84C;color:#111111">BECOME ELITE</a>
+            </div>
+          </div>
+
+        </div><!-- /.tiers-stack -->
+      </div><!-- /.tiers-stage -->
+
+      <div class="tiers-dots">
+        <span class="tiers-dot"></span>
+        <span class="tiers-dot"></span>
+      </div>
+      <p class="tiers-disclaimer">No contracts. Cancel anytime.</p>
+
+    </div><!-- /.tiers-inner -->
+  </section>
+
+  <!-- ══ SECTION 6: MANIFESTO ════════════════ -->
+  <section id="manifesto">
+    <div class="manifesto-pattern" aria-hidden="true"></div>
+    <div class="manifesto-inner">
+
+      <!-- Line 1 -->
+      <div class="mf-line">
+        <span class="mf-sm" data-splitting>The</span>
+        <span class="mf-lg" data-splitting>SAMURAI</span>
+      </div>
+
+      <!-- Line 2 -->
+      <div class="mf-line">
+        <span class="mf-sm" data-splitting>had</span>
+        <span class="mf-lg" data-splitting>A CODE.</span>
+      </div>
+
+      <!-- Line 3 -->
+      <div class="mf-line">
+        <span class="mf-lg" data-splitting>WE</span>
+        <span class="mf-sm" data-splitting>still</span>
+      </div>
+
+      <!-- Line 4 -->
+      <div class="mf-line">
+        <span class="mf-lg" data-splitting>FOLLOW</span>
+        <span class="mf-sm" data-splitting>it.</span>
+      </div>
+
+      <!-- Katana sticker after Line 4 -->
+      <div class="mf-sticker" id="mf-katana" aria-hidden="true">
+        <svg width="28" height="76" viewBox="0 0 28 76" fill="none">
+          <!-- Blade -->
+          <path d="M14 2 L16 52 L14 58 L12 52 Z" fill="#C8102E"/>
+          <!-- Tsuba (guard) -->
+          <rect x="4" y="56" width="20" height="4" rx="2" fill="#C8102E"/>
+          <!-- Tsuka (handle) -->
+          <rect x="11" y="60" width="6" height="14" rx="2" fill="#C8102E" opacity="0.75"/>
+        </svg>
+      </div>
+
+      <!-- Line 5 -->
+      <div class="mf-line">
+        <span class="mf-lg" data-splitting>DISCIPLINE.</span>
+      </div>
+
+      <!-- Line 6 -->
+      <div class="mf-line">
+        <span class="mf-sm" data-splitting>respect</span>
+        <span class="mf-lg" data-splitting>HONOR.</span>
+      </div>
+
+      <!-- Line 7 -->
+      <div class="mf-line">
+        <span class="mf-lg" data-splitting>MASTERY.</span>
+      </div>
+
+      <!-- Gold dot after Line 7 -->
+      <div class="mf-sticker" id="mf-dot" aria-hidden="true">
+        <div class="mf-dot-circle"></div>
+      </div>
+
+      <!-- Line 8 -->
+      <div class="mf-line">
+        <span class="mf-sm" data-splitting>Join those</span>
+        <span class="mf-lg" data-splitting>WHO</span>
+      </div>
+
+      <!-- Line 9 -->
+      <div class="mf-line">
+        <span class="mf-lg" data-splitting>UNDERSTAND.</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ SECTION 7: THE CLOSE ════════════════ -->
+  <section id="the-close">
+    <!-- Parallax background -->
+    <div class="close-bg"></div>
+    <!-- Overlays -->
+    <div class="close-overlay"></div>
+    <div class="close-vignette"></div>
+
+    <!-- Centered content -->
+    <div class="close-content">
+
+      <!-- 3 closing lines -->
+      <div class="close-lines">
+        <div class="close-line" id="cl-1">
+          <h2 class="close-text" data-splitting>The samurai had one life.</h2>
+        </div>
+        <div class="close-line" id="cl-2">
+          <h2 class="close-text" data-splitting>He did not waste it.</h2>
+        </div>
+        <div class="close-line" id="cl-3">
+          <h2 class="close-text close-text--crimson" data-splitting>Neither should you.</h2>
+        </div>
+      </div>
+
+      <!-- Crimson divider -->
+      <div class="close-divider" id="close-divider"></div>
+
+      <!-- CTA button -->
+      <a href="#" class="close-cta" id="close-cta">BEGIN YOUR TRAINING →</a>
+
+      <!-- Reassurance text -->
+      <p class="close-reassure" id="close-reassure">
+        Free trial class &nbsp;·&nbsp; No contracts &nbsp;·&nbsp; Cancel anytime
+      </p>
+
+    </div>
+  </section>
+
+  <!-- ══ SCRIPTS ══════════════════════════════ -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/splitting/dist/splitting.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3/lib/anime.min.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

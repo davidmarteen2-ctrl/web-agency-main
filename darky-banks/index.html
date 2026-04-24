@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DARKY BANKS — YOUR BODY. YOUR RULES.</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0A0A0A;
+      --sec: #1A1A1A;
+      --accent: #FF4D00;
+      --txt: #FFFFFF;
+      --muted: #888888;
+      --h: Impact, 'Arial Black', sans-serif;
+      --b: Arial, sans-serif;
+    }
+
+    html { scroll-behavior: auto; }
+
+    body {
+      background: var(--bg);
+      color: var(--txt);
+      font-family: var(--b);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    a { color: inherit; text-decoration: none; cursor: none; }
+    button { cursor: none; }
+
+    /* ─── SCROLL PROGRESS BAR ─── */
+    #sp {
+      position: fixed; right: 0; top: 0;
+      width: 2px; height: 100vh;
+      background: rgba(255,255,255,.05);
+      z-index: 800; pointer-events: none;
+    }
+    #sp-fill {
+      width: 100%; height: 0%;
+      background: var(--accent);
+      box-shadow: 0 0 6px var(--accent);
+    }
+    #sp-dot {
+      position: absolute; right: -3px; top: 0%;
+      width: 8px; height: 8px;
+      background: var(--accent); border-radius: 50%;
+      box-shadow: 0 0 12px var(--accent);
+      transform: translateY(-50%);
+      transition: top .08s linear;
+    }
+
+    /* ─── CURSOR BLOB ─── */
+    .blob {
+      position: fixed;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,77,0,.13), transparent 70%);
+      filter: blur(72px);
+      pointer-events: none; z-index: 0;
+      left: 50%; top: 50%;
+      transform: translate(-50%,-50%);
+      will-change: transform;
+    }
+
+    /* ─── CURSOR DOT + RING ─── */
+    #c-dot {
+      position: fixed; width: 12px; height: 12px;
+      background: #fff; border-radius: 50%;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%,-50%);
+    }
+    #c-ring {
+      position: fixed; width: 40px; height: 40px;
+      border: 1.5px solid var(--accent); border-radius: 50%;
+      pointer-events: none; z-index: 9998;
+      transform: translate(-50%,-50%);
+    }
+
+    /* ─── NAV ─── */
+    #nav {
+      position: fixed; top: 18px; left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 48px); max-width: 1280px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 28px;
+      border: 1px solid rgba(255,255,255,.18);
+      z-index: 900;
+      transition: background .35s, border-color .35s, backdrop-filter .35s;
+    }
+    #nav.scrolled {
+      background: rgba(10,10,10,.96);
+      backdrop-filter: blur(24px);
+      border-color: rgba(255,255,255,.06);
+    }
+    .nav-logo {
+      font-family: var(--h); font-size: 1.35rem;
+      letter-spacing: 3px; color: var(--txt); white-space: nowrap;
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-size: .8rem; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--txt);
+      opacity: .75; transition: opacity .2s;
+    }
+    .nav-links a:hover { opacity: 1; }
+    .nav-btn {
+      background: var(--accent); color: #000;
+      font-family: var(--h); font-size: .85rem;
+      letter-spacing: 2.5px; padding: 10px 22px;
+      text-transform: uppercase; border: none;
+      will-change: transform;
+    }
+    .hamburger { display: none; flex-direction: column; gap: 5px; padding: 4px; }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--txt); transition: all .3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile Menu */
+    #mob-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,.75); z-index: 950;
+    }
+    #mob-menu {
+      position: fixed; top: 0; right: -100%;
+      width: 78%; max-width: 320px; height: 100vh;
+      background: var(--sec); z-index: 960;
+      padding: 80px 40px 40px;
+      display: flex; flex-direction: column; gap: 28px;
+      transition: right .45s cubic-bezier(.77,0,.175,1);
+    }
+    #mob-menu.open { right: 0; }
+    #mob-menu a { font-family: var(--h); font-size: 2rem; letter-spacing: 2px; text-transform: uppercase; }
+    #mob-menu .mob-btn {
+      margin-top: 20px; display: inline-block;
+      background: var(--accent); color: #000;
+      font-family: var(--h); font-size: 1rem;
+      letter-spacing: 3px; padding: 14px 28px;
+      text-transform: uppercase; text-align: center;
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative; height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 24px;
+      padding-top: 70px;
+      overflow: hidden;
+    }
+    /* Character-split headline */
+    .hero-hl {
+      font-family: var(--h);
+      font-size: clamp(60px, 10vw, 160px);
+      line-height: .9; letter-spacing: -2px;
+      text-transform: uppercase; text-align: center;
+      width: 100%;
+      position: relative; z-index: 2;
+      perspective: 900px;
+    }
+    .hl-line { display: block; overflow: hidden; }
+    .hl-char {
+      display: inline-block;
+      will-change: transform, opacity;
+      transform-origin: 50% 100%;
+    }
+
+    .hero-sub {
+      margin: 0 auto;
+      font-size: clamp(.95rem,1.4vw,1.25rem);
+      color: var(--muted); max-width: 480px;
+      text-align: center;
+      position: relative; z-index: 2;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+    .hero-cta-wrap {
+      position: relative;
+      display: flex; flex-direction: column;
+      align-items: center; gap: 14px; z-index: 2;
+      opacity: 0;
+    }
+
+    /* ─── BUTTONS ─── */
+    .btn-pri {
+      background: var(--accent); color: #000;
+      font-family: var(--h); font-size: .95rem;
+      letter-spacing: 3px; padding: 15px 34px;
+      text-transform: uppercase; display: inline-block;
+      will-change: transform; opacity: 0; /* Scale bloom start */
+    }
+    .btn-xl { font-size: 1.4rem; padding: 22px 64px; letter-spacing: 4px; }
+
+    .scroll-arrow {
+      width: 42px; height: 42px;
+      border: 1px solid rgba(255,255,255,.3);
+      display: flex; align-items: center; justify-content: center;
+      animation: arr-bounce 2s ease-in-out infinite;
+    }
+    @keyframes arr-bounce {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(9px); }
+    }
+
+    /* Hero Lottie fighters — two pills */
+    .hero-pills-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      position: relative;
+      z-index: 2;
+      margin-top: 0;
+      padding-top: 0;
+    }
+
+    .hero-pill {
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 200px;
+      height: 130px;
+      overflow: hidden;
+    }
+
+    .pill-right { background: transparent; }
+
+    #lottie-fighter-2 {
+      width: 200px;
+      height: 130px;
+    }
+
+    /* ─── NO EXCUSES ─── */
+    #no-excuses {
+      position: relative; min-height: 100vh;
+      background: #111111;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 100px 64px; overflow: hidden;
+      perspective: 1200px;
+    }
+    .sec-lbl {
+      font-size: .75rem; letter-spacing: 4px;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 18px;
+    }
+    .sec-ttl {
+      font-family: var(--h);
+      font-size: clamp(48px,8vw,120px);
+      text-transform: uppercase; letter-spacing: -1px;
+      line-height: 1; text-align: center;
+      will-change: transform, opacity;
+    }
+    .sec-sub {
+      margin-top: 22px; font-size: 1.15rem;
+      color: var(--muted); text-align: center; max-width: 480px;
+    }
+    .vid-ph {
+      width: 100%; max-width: 820px; height: 460px;
+      background: var(--sec); margin-top: 60px;
+      display: flex; align-items: center;
+      justify-content: center; flex-direction: column;
+      gap: 18px; position: relative; z-index: 2;
+    }
+    .play-ring {
+      width: 72px; height: 72px;
+      border: 2px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .vid-ph p {
+      color: var(--muted); font-size: .78rem;
+      letter-spacing: 3px; text-transform: uppercase;
+    }
+
+    /* Stickers */
+    .stk {
+      position: absolute; display: flex;
+      align-items: center; justify-content: center;
+      font-family: var(--h); letter-spacing: 2px;
+      text-transform: uppercase; z-index: 3; user-select: none;
+      will-change: transform;
+    }
+    .stk-1 { width:88px;height:88px;background:var(--accent);border-radius:50%;color:#000;font-size:.95rem;top:9%;left:4%; }
+    .stk-2 { width:116px;height:48px;background:#1A1A1A;border:1px solid #2a2a2a;color:#fff;font-size:.8rem;top:14%;right:7%; }
+    .stk-3 { width:68px;height:68px;background:var(--accent);transform:rotate(45deg);bottom:26%;left:7%;font-size:1.4rem; }
+    .stk-3 span { transform:rotate(-45deg); display:block; }
+    .stk-4 { width:78px;height:78px;background:transparent;border:2px solid #fff;border-radius:50%;bottom:14%;right:4%; }
+    .stk-5 { width:96px;height:58px;background:#1A1A1A;border:1px solid #2a2a2a;color:var(--accent);font-size:.85rem;bottom:36%;right:11%; }
+
+    /* ─── TESTIMONIAL ─── */
+    #testimonial {
+      min-height: 100vh; background: var(--bg);
+      display: flex; flex-direction: column;
+      justify-content: center;
+      padding: 100px 64px; position: relative; overflow: hidden;
+      perspective: 1200px;
+    }
+    .tst-lbl {
+      font-size: .75rem; letter-spacing: 4px;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 44px;
+    }
+    .quote-txt {
+      font-family: var(--h);
+      font-size: clamp(26px,4vw,62px);
+      line-height: 1.1; max-width: 940px; letter-spacing: -.3px;
+      will-change: transform, opacity;
+    }
+    .quote-author { margin-top: 30px; font-size: .95rem; color: var(--muted); }
+    .badge {
+      display: inline-block; margin-top: 16px;
+      background: var(--accent); color: #000;
+      font-family: var(--h); font-size: .82rem;
+      letter-spacing: 2px; padding: 8px 16px;
+      opacity: 0; will-change: transform, opacity;
+    }
+    .ba-wrap { position: absolute; bottom: 56px; right: 56px; display: flex; gap: 16px; }
+    .ba-img {
+      width: 138px; height: 184px;
+      display: flex; align-items: flex-end; justify-content: center;
+      padding-bottom: 12px; font-size: .68rem; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--muted);
+    }
+
+    /* ─── MISSION ─── */
+    #mission { min-height: 240vh; background: #000; position: relative; }
+    .mission-sticky {
+      position: sticky; top: 0; height: 100vh;
+      display: flex; align-items: center;
+      padding: 0 64px; overflow: hidden;
+      perspective: 1200px;
+    }
+    .mission-words { display: flex; flex-direction: column; gap: 2px; }
+    .w-item { overflow: hidden; line-height: 1.05; }
+    .w-item.giant {
+      font-family: var(--h);
+      font-size: clamp(54px,9vw,130px);
+      letter-spacing: -2px; color: var(--txt);
+    }
+    .w-item.small { font-family: var(--b); font-size: clamp(1.1rem,2vw,1.9rem); color: var(--muted); }
+    .w-inner {
+      display: block; transform: translateY(105%) rotateX(45deg);
+      opacity: 0; will-change: transform, opacity;
+      transform-origin: 0% 100%;
+    }
+    .db-inline {
+      display: inline-block; vertical-align: middle; margin: 0 10px;
+      animation: db-bounce 1.4s ease-in-out infinite;
+    }
+    @keyframes db-bounce {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50%      { transform: translateY(-14px) rotate(6deg); }
+    }
+
+    /* ─── MARQUEE ─── */
+    #marquee { background: var(--accent); padding: 28px 0; overflow: hidden; }
+    .mq-track { display: flex; white-space: nowrap; overflow: hidden; margin: 7px 0; }
+    .mq-row {
+      display: flex; white-space: nowrap;
+      font-family: var(--h); font-size: clamp(1.4rem,2.2vw,2rem);
+      letter-spacing: 2px; color: #0A0A0A;
+      animation: mq-l 22s linear infinite;
+    }
+    .mq-row.rev { animation: mq-r 22s linear infinite; }
+    .mq-row span { padding: 0 24px; }
+    @keyframes mq-l { 0%{transform:translateX(0)}    100%{transform:translateX(-50%)} }
+    @keyframes mq-r { 0%{transform:translateX(-50%)} 100%{transform:translateX(0)}   }
+
+    /* ─── PROGRAMS ─── */
+    #programs {
+      min-height: 100vh; background: var(--bg);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 100px 40px; overflow: hidden;
+    }
+    #programs .sec-ttl { margin-bottom: 64px; }
+    .card-stage {
+      position: relative; width: 400px; height: 560px;
+      perspective: 1000px;   /* 3D CSS rule from skill */
+    }
+    .p-card {
+      position: absolute; width: 400px; height: 560px;
+      padding: 44px; display: flex; flex-direction: column;
+      transform-style: preserve-3d;  /* 3D CSS rule */
+      backface-visibility: hidden;   /* 3D CSS rule */
+      will-change: transform;        /* GPU only */
+      user-select: none;
+    }
+    .card-icon { width: 58px; height: 58px; margin-bottom: 22px; flex-shrink: 0; }
+    .c-tier { font-family: var(--h); font-size: 1.1rem; letter-spacing: 4px; margin-bottom: 6px; }
+    .c-price { font-family: var(--h); font-size: 2.8rem; letter-spacing: -1px; line-height: 1; margin-bottom: 10px; }
+    .c-price sup { font-size: 1.4rem; }
+    .c-desc { font-size: .88rem; opacity: .72; margin-bottom: 22px; }
+    .c-bens { list-style: none; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .c-bens li { font-size: .84rem; display: flex; align-items: center; gap: 10px; }
+    .c-bens li::before { content: '→'; font-size: .8rem; flex-shrink: 0; }
+    .c-btn {
+      display: block; text-align: center;
+      font-family: var(--h); font-size: .95rem;
+      letter-spacing: 3px; padding: 15px; margin-top: 22px;
+      text-transform: uppercase; will-change: transform;
+    }
+
+    .card-0 { background: #94FFE3; color: #0A0A0A; }
+    .card-0 .c-btn { background: #0A0A0A; color: #94FFE3; }
+    .card-1 { background: var(--accent); color: #0A0A0A; }
+    .card-1 .c-btn { background: #0A0A0A; color: var(--accent); }
+    .card-2 { background: #2D1B69; color: #fff; }
+    .card-2 .c-btn { background: var(--accent); color: #000; }
+    .card-3 { background: #1A1A1A; color: #fff; border: 1px solid #2a2a2a; }
+    .card-3 .c-btn { background: var(--accent); color: #000; }
+
+    .card-nav { display: flex; align-items: center; gap: 24px; margin-top: 44px; }
+    .c-dots { display: flex; gap: 8px; }
+    .c-dot {
+      height: 8px; width: 8px; background: var(--muted);
+      transition: background .25s, width .25s;
+    }
+    .c-dot.on { background: var(--accent); width: 26px; }
+    .c-arr {
+      width: 44px; height: 44px;
+      border: 1px solid rgba(255,255,255,.28);
+      display: flex; align-items: center; justify-content: center;
+      background: transparent;
+      transition: border-color .2s, background .2s;
+      will-change: transform;
+    }
+    .c-arr:hover { border-color: var(--accent); background: var(--accent); }
+    .c-arr:hover svg path { stroke: #000; }
+
+    /* ─── RESULTS ─── */
+    #results {
+      min-height: 100vh; background: #111111;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 100px 64px;
+      perspective: 1200px;
+    }
+    #results .sec-ttl { text-align: left; margin-bottom: 70px; }
+    .r-item {
+      display: flex; align-items: flex-start; gap: 44px;
+      padding: 44px 0;
+      border-top: 1px solid rgba(255,255,255,.07);
+      opacity: 0;
+    }
+    .r-num {
+      font-family: var(--h);
+      font-size: clamp(56px,7vw,96px);
+      color: var(--accent); line-height: 1;
+      min-width: 110px; flex-shrink: 0;
+      /* OBYS reveal — start clipped */
+      clip-path: inset(100% 0% 0% 0%);
+    }
+    .r-txt h3 {
+      font-family: var(--h);
+      font-size: clamp(22px,3vw,42px);
+      letter-spacing: -.3px; line-height: 1.1; padding-top: 6px;
+    }
+
+    /* ─── CTA ─── */
+    #cta {
+      min-height: 100vh; background: var(--bg);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 100px 64px; position: relative;
+      overflow: hidden; text-align: center;
+      perspective: 1200px;
+    }
+    #cta .sec-ttl { font-size: clamp(40px,7vw,110px); line-height: .95; margin-bottom: 26px; }
+    #cta .sec-sub { margin-bottom: 52px; font-size: 1.2rem; color: var(--muted); max-width: 560px; }
+
+    /* Lifter */
+    .lifter-wrap { position: absolute; bottom: 36px; right: 54px; width: 110px; height: 155px; }
+    @keyframes lift-bar  { 0%,100%{transform:translateY(0)}   50%{transform:translateY(-20px)} }
+    @keyframes lift-arms {
+      0%,100%{transform:rotate(22deg);transform-origin:60px 82px}
+      50%    {transform:rotate(-4deg);transform-origin:60px 82px}
+    }
+
+    /* ─── FOOTER ─── */
+    footer { background: var(--bg); border-top: 1px solid var(--sec); padding: 64px 64px 32px; }
+    .ft-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 44px; margin-bottom: 48px; }
+    .ft-logo { font-family: var(--h); font-size: 1.45rem; letter-spacing: 3px; margin-bottom: 10px; }
+    .ft-tag { color: var(--muted); font-size: .82rem; letter-spacing: 1px; }
+    .ft-col h4 { font-family: var(--h); font-size: .78rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+    .ft-col ul { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+    .ft-col ul li a { font-size: .88rem; color: var(--txt); opacity: .65; transition: opacity .2s; }
+    .ft-col ul li a:hover { opacity: 1; }
+    .ft-bot { border-top: 1px solid rgba(255,255,255,.04); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; }
+    .ft-bot p { font-size: .78rem; color: var(--muted); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .nav-links, .nav-btn { display: none; }
+      .hamburger { display: flex; }
+      .hero-cta-wrap { position: relative; }
+      #hero { padding-top: 90px; gap: 16px; }
+      .hero-pills-wrap { gap: 10px; }
+      .hero-pill { width: 150px; height: 100px; }
+      #lottie-fighter-1, #lottie-fighter-2 { width: 150px; height: 100px; }
+      #no-excuses { padding: 100px 28px; }
+      .stk { display: none; }
+      .vid-ph { height: 260px; }
+      #testimonial { padding: 100px 28px; }
+      .ba-wrap { position: static; margin-top: 40px; }
+      .mission-sticky { padding: 0 28px; }
+      #programs { padding: 100px 20px; }
+      .card-stage, .p-card { width: 320px; height: 520px; }
+      #results { padding: 100px 28px; }
+      .r-num { min-width: 80px; }
+      #cta { padding: 100px 28px; }
+      .lifter-wrap { display: none; }
+      footer { padding: 48px 28px 28px; }
+      .ft-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .ft-bot { flex-direction: column; gap: 12px; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .sec-ttl { font-size: clamp(38px,10vw,80px); }
+      .card-stage, .p-card { width: 290px; height: 500px; }
+    }
+
+    /* ─── PAGE TRANSITION ─── */
+    #page-transition {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      pointer-events: none;
+      z-index: 99999;
+    }
+
+    .t-ball {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+    }
+
+    .ball-1 {
+      width: 300vmax; height: 300vmax;
+      top: 50%; left: 50%;
+      translate: -50% -50%;
+      background: #0A0A0A;
+    }
+
+    .ball-2 {
+      width: 300vmax; height: 300vmax;
+      top: 50%; left: 50%;
+      translate: -50% -50%;
+      background: #FF4D00;
+    }
+
+    .ball-3 {
+      width: 300vmax; height: 300vmax;
+      top: 50%; left: 50%;
+      translate: -50% -50%;
+      background: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+
+<div id="page-transition">
+  <div class="t-ball ball-1"></div>
+  <div class="t-ball ball-2"></div>
+  <div class="t-ball ball-3"></div>
+</div>
+
+<!-- ── SCROLL PROGRESS BAR ── -->
+<div id="sp"><div id="sp-fill"></div><div id="sp-dot"></div></div>
+
+<!-- ── CURSOR BLOB (Stripe pattern) ── -->
+<div class="blob" id="blob"></div>
+
+<!-- ── CURSOR DOT + RING ── -->
+<div id="c-dot"></div>
+<div id="c-ring"></div>
+
+<!-- ── MOBILE OVERLAY + MENU ── -->
+<div id="mob-overlay"></div>
+<div id="mob-menu">
+  <a href="#programs"    class="mob-link">Programs</a>
+  <a href="#testimonial" class="mob-link">Transformations</a>
+  <a href="#no-excuses"  class="mob-link">About</a>
+  <a href="#programs"    class="mob-link">FAQ</a>
+  <a href="#programs"    class="mob-btn">GET STARTED</a>
+</div>
+
+<!-- ══════════════════════════════════
+     SECTION 1 — NAV
+═══════════════════════════════════ -->
+<nav id="nav">
+  <span class="nav-logo">DARKY BANKS</span>
+  <ul class="nav-links">
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#testimonial">Transformations</a></li>
+    <li><a href="#no-excuses">About</a></li>
+    <li><a href="#programs">FAQ</a></li>
+  </ul>
+  <a href="#programs" class="nav-btn">GET STARTED</a>
+  <button class="hamburger" id="hbg" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══════════════════════════════════
+     SECTION 2 — HERO
+═══════════════════════════════════ -->
+<section id="hero">
+
+  <!-- Hero Lottie fighters -->
+  <div class="hero-pills-wrap">
+    <div class="hero-pill pill-right">
+      <div id="lottie-fighter-2"></div>
+    </div>
+  </div>
+
+  <!-- Headline — JS will char-split this -->
+  <h1 class="hero-hl" id="hero-hl"></h1>
+
+  <p class="hero-sub" id="hero-sub">
+    Darky Banks transforms ordinary people into extraordinary athletes.
+  </p>
+
+  <div class="hero-cta-wrap" id="hero-cta">
+    <a href="#programs" class="btn-pri" id="hero-btn">GET STARTED</a>
+    <div class="scroll-arrow">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M8 2v12M3 10l5 5 5-5" stroke="#fff" stroke-width="1.5" stroke-linecap="square"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SECTION 3 — NO EXCUSES
+═══════════════════════════════════ -->
+<section id="no-excuses">
+  <div class="stk stk-1" data-br="-8">TRAIN</div>
+  <div class="stk stk-2" data-br="5">HUSTLE</div>
+  <div class="stk stk-3" data-br="-3"><span>•</span></div>
+  <div class="stk stk-4" data-br="10"></div>
+  <div class="stk stk-5" data-br="-6">GRIND</div>
+
+  <p class="sec-lbl">Finally</p>
+  <h2 class="sec-ttl">No More Excuses</h2>
+  <p class="sec-sub">Real training. Real results. Real community.</p>
+
+  <!-- REPLACE: fitness video background -->
+  <div class="vid-ph">
+    <div class="play-ring">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+        <path d="M9 6l13 7-13 7V6z" fill="#FF4D00"/>
+      </svg>
+    </div>
+    <p>Video Placeholder</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SECTION 4 — TESTIMONIAL
+═══════════════════════════════════ -->
+<section id="testimonial">
+  <p class="tst-lbl">CLIENT VOICES</p>
+  <blockquote class="quote-txt" id="quote-txt">
+    "Working with Emeka changed everything. I lost 30lbs in 90 days and gained the confidence I never had."
+  </blockquote>
+  <p class="quote-author" id="quote-auth">— Marcus T.</p>
+  <div class="badge" id="tst-badge">Lost 30lbs in 90 days</div>
+
+  <!-- REPLACE: fitness before/after photos -->
+  <div class="ba-wrap">
+    <div class="ba-img" style="background:#2a1a0a;">BEFORE</div><!-- REPLACE: fitness photo -->
+    <div class="ba-img" style="background:#3d2210;">AFTER</div><!-- REPLACE: fitness photo -->
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SECTION 5 — MISSION TEXT
+═══════════════════════════════════ -->
+<section id="mission">
+  <div class="mission-sticky">
+    <div class="mission-words" id="mwords">
+      <div class="w-item small"><span class="w-inner">To</span></div>
+      <div class="w-item giant"><span class="w-inner">REWIRE</span></div>
+      <div class="w-item small"><span class="w-inner">your</span></div>
+      <div class="w-item giant"><span class="w-inner">MINDSET</span></div>
+      <div class="w-item small"><span class="w-inner">and</span></div>
+      <div class="w-item giant"><span class="w-inner">REBUILD</span></div>
+      <div class="w-item small"><span class="w-inner">your</span></div>
+      <div class="w-item giant">
+        <span class="w-inner">
+          BODY
+          <span class="db-inline">
+            <svg width="64" height="28" viewBox="0 0 80 28" fill="none">
+              <rect x="0"  y="8"  width="12" height="12" fill="#FF4D00"/>
+              <rect x="12" y="11" width="56" height="6"  fill="#FF4D00"/>
+              <rect x="68" y="8"  width="12" height="12" fill="#FF4D00"/>
+              <rect x="3"  y="4"  width="7"  height="20" fill="#FF4D00"/>
+              <rect x="70" y="4"  width="7"  height="20" fill="#FF4D00"/>
+            </svg>
+          </span>
+        </span>
+      </div>
+      <div class="w-item small"><span class="w-inner">from</span></div>
+      <div class="w-item giant"><span class="w-inner">THE</span></div>
+      <div class="w-item giant"><span class="w-inner">GROUND</span></div>
+      <div class="w-item giant"><span class="w-inner">UP</span></div>
+      <div class="w-item small"><span class="w-inner">— the way</span></div>
+      <div class="w-item giant"><span class="w-inner">YOU</span></div>
+      <div class="w-item giant"><span class="w-inner">DESERVE</span></div>
+      <div class="w-item giant"><span class="w-inner">IT.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SECTION 6 — VALUES MARQUEE
+═══════════════════════════════════ -->
+<section id="marquee">
+  <div class="mq-track">
+    <div class="mq-row" aria-hidden="true">
+      <span>01 DISCIPLINE</span><span>•</span><span>02 CONSISTENCY</span><span>•</span>
+      <span>03 STRENGTH</span><span>•</span><span>04 MINDSET</span><span>•</span>
+      <span>05 RESULTS</span><span>•</span><span>06 COMMUNITY</span><span>•</span>
+      <span>07 ACCOUNTABILITY</span><span>•</span><span>08 EXCELLENCE</span><span>•</span>
+      <span>01 DISCIPLINE</span><span>•</span><span>02 CONSISTENCY</span><span>•</span>
+      <span>03 STRENGTH</span><span>•</span><span>04 MINDSET</span><span>•</span>
+      <span>05 RESULTS</span><span>•</span><span>06 COMMUNITY</span><span>•</span>
+      <span>07 ACCOUNTABILITY</span><span>•</span><span>08 EXCELLENCE</span><span>•</span>
+    </div>
+  </div>
+  <div class="mq-track">
+    <div class="mq-row rev" aria-hidden="true">
+      <span>08 EXCELLENCE</span><span>•</span><span>07 ACCOUNTABILITY</span><span>•</span>
+      <span>06 COMMUNITY</span><span>•</span><span>05 RESULTS</span><span>•</span>
+      <span>04 MINDSET</span><span>•</span><span>03 STRENGTH</span><span>•</span>
+      <span>02 CONSISTENCY</span><span>•</span><span>01 DISCIPLINE</span><span>•</span>
+      <span>08 EXCELLENCE</span><span>•</span><span>07 ACCOUNTABILITY</span><span>•</span>
+      <span>06 COMMUNITY</span><span>•</span><span>05 RESULTS</span><span>•</span>
+      <span>04 MINDSET</span><span>•</span><span>03 STRENGTH</span><span>•</span>
+      <span>02 CONSISTENCY</span><span>•</span><span>01 DISCIPLINE</span><span>•</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SECTION 7 — PROGRAMS
+═══════════════════════════════════ -->
+<section id="programs">
+  <h2 class="sec-ttl">CHOOSE YOUR PROGRAM</h2>
+
+  <div class="card-stage" id="card-stage">
+
+    <!-- Card 3 — ELITE (back of stack) -->
+    <div class="p-card card-3" data-idx="3">
+      <div class="card-icon">
+        <svg viewBox="0 0 58 58" fill="none">
+          <polygon points="29,4 35,20 53,20 39,31 44,48 29,39 14,48 19,31 5,20 23,20"
+            stroke="#FF4D00" stroke-width="2" fill="none"/>
+        </svg>
+      </div>
+      <div class="c-tier">ELITE</div>
+      <div class="c-price">Custom</div>
+      <p class="c-desc">1-on-1 private coaching with Emeka</p>
+      <ul class="c-bens">
+        <li>Full private access to Emeka</li>
+        <li>Customized everything</li>
+        <li>Weekly in-person or video sessions</li>
+      </ul>
+      <a href="#programs" class="c-btn">BUY NOW</a>
+    </div>
+
+    <!-- Card 2 — BEAST MODE -->
+    <div class="p-card card-2" data-idx="2">
+      <div class="card-icon">
+        <svg viewBox="0 0 58 58" fill="none">
+          <rect x="4"  y="24" width="10" height="10" fill="#fff" opacity=".8"/>
+          <rect x="14" y="26" width="30" height="6"  fill="#fff" opacity=".8"/>
+          <rect x="44" y="24" width="10" height="10" fill="#fff" opacity=".8"/>
+          <rect x="7"  y="19" width="6"  height="20" fill="#fff" opacity=".8"/>
+          <rect x="45" y="19" width="6"  height="20" fill="#fff" opacity=".8"/>
+        </svg>
+      </div>
+      <div class="c-tier">BEAST MODE</div>
+      <div class="c-price"><sup>£</sup>297<span style="font-size:1.4rem">/mo</span></div>
+      <p class="c-desc">For serious transformation</p>
+      <ul class="c-bens">
+        <li>Everything in Grind</li>
+        <li>Daily check-ins</li>
+        <li>Priority support</li>
+      </ul>
+      <a href="#programs" class="c-btn">BUY NOW</a>
+    </div>
+
+    <!-- Card 1 — GRIND -->
+    <div class="p-card card-1" data-idx="1">
+      <div class="card-icon">
+        <svg viewBox="0 0 58 58" fill="none">
+          <circle cx="40" cy="10" r="6" stroke="#000" stroke-width="2" fill="none"/>
+          <line x1="40" y1="16" x2="32" y2="36" stroke="#000" stroke-width="2.5"/>
+          <line x1="32" y1="36" x2="20" y2="52" stroke="#000" stroke-width="2.5"/>
+          <line x1="32" y1="36" x2="44" y2="52" stroke="#000" stroke-width="2.5"/>
+          <line x1="38" y1="24" x2="24" y2="30" stroke="#000" stroke-width="2.5"/>
+          <line x1="38" y1="24" x2="52" y2="28" stroke="#000" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <div class="c-tier">GRIND</div>
+      <div class="c-price"><sup>£</sup>197<span style="font-size:1.4rem">/mo</span></div>
+      <p class="c-desc">For those ready to push harder</p>
+      <ul class="c-bens">
+        <li>Everything in Starter</li>
+        <li>Nutrition coaching</li>
+        <li>2x weekly video calls</li>
+      </ul>
+      <a href="#programs" class="c-btn">BUY NOW</a>
+    </div>
+
+    <!-- Card 0 — STARTER (top/active) -->
+    <div class="p-card card-0" data-idx="0">
+      <div class="card-icon">
+        <svg viewBox="0 0 58 58" fill="none">
+          <rect x="4"  y="24" width="10" height="10" fill="#0A0A0A" opacity=".65"/>
+          <rect x="14" y="26" width="30" height="6"  fill="#0A0A0A" opacity=".65"/>
+          <rect x="44" y="24" width="10" height="10" fill="#0A0A0A" opacity=".65"/>
+          <rect x="7"  y="19" width="6"  height="20" fill="#0A0A0A" opacity=".65"/>
+          <rect x="45" y="19" width="6"  height="20" fill="#0A0A0A" opacity=".65"/>
+        </svg>
+      </div>
+      <div class="c-tier">STARTER</div>
+      <div class="c-price"><sup>£</sup>97<span style="font-size:1.4rem">/mo</span></div>
+      <p class="c-desc">For beginners ready to start</p>
+      <ul class="c-bens">
+        <li>Custom workout plan</li>
+        <li>Weekly check-ins</li>
+        <li>Community access</li>
+      </ul>
+      <a href="#programs" class="c-btn">BUY NOW</a>
+    </div>
+
+  </div><!-- /card-stage -->
+
+  <div class="card-nav">
+    <button class="c-arr" id="c-prev" aria-label="Previous card">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+        <path d="M9 2.5L4.5 7.5 9 12.5" stroke="#fff" stroke-width="1.5" stroke-linecap="square"/>
+      </svg>
+    </button>
+    <div class="c-dots" id="c-dots">
+      <div class="c-dot on" data-to="0"></div>
+      <div class="c-dot"    data-to="1"></div>
+      <div class="c-dot"    data-to="2"></div>
+      <div class="c-dot"    data-to="3"></div>
+    </div>
+    <button class="c-arr" id="c-next" aria-label="Next card">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+        <path d="M6 2.5L10.5 7.5 6 12.5" stroke="#fff" stroke-width="1.5" stroke-linecap="square"/>
+      </svg>
+    </button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SECTION 8 — YOUR RESULTS
+═══════════════════════════════════ -->
+<section id="results">
+  <h2 class="sec-ttl">YOUR RESULTS</h2>
+  <div class="r-item" id="r1">
+    <div class="r-num">01</div>
+    <div class="r-txt"><h3>Guaranteed transformation in 90 days</h3></div>
+  </div>
+  <div class="r-item" id="r2">
+    <div class="r-num">02</div>
+    <div class="r-txt"><h3>Personalized training + nutrition plan</h3></div>
+  </div>
+  <div class="r-item" id="r3">
+    <div class="r-num">03</div>
+    <div class="r-txt"><h3>24/7 community access and accountability</h3></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SECTION 9 — CTA
+═══════════════════════════════════ -->
+<section id="cta">
+  <h2 class="sec-ttl" id="cta-ttl">ARE YOU READY<br>TO TRANSFORM?</h2>
+  <p class="sec-sub" id="cta-sub">Join hundreds of people who changed their lives with Darky Banks.</p>
+  <a href="#programs" class="btn-pri btn-xl" id="cta-btn">BUY NOW</a>
+
+  <!-- CSS-animated barbell lifter -->
+  <div class="lifter-wrap">
+    <svg viewBox="0 0 110 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g style="animation:lift-bar 2.2s ease-in-out infinite;">
+        <rect x="18" y="28" width="9"  height="14" fill="#FF4D00"/>
+        <rect x="27" y="33" width="56" height="5"  fill="#FF4D00"/>
+        <rect x="83" y="28" width="9"  height="14" fill="#FF4D00"/>
+        <rect x="20" y="24" width="6"  height="22" fill="#FF4D00"/>
+        <rect x="84" y="24" width="6"  height="22" fill="#FF4D00"/>
+      </g>
+      <circle cx="55" cy="68" r="8" stroke="#FF4D00" stroke-width="2.2" fill="none"/>
+      <line x1="55" y1="76" x2="55" y2="112" stroke="#FF4D00" stroke-width="2.2"/>
+      <g style="animation:lift-arms 2.2s ease-in-out infinite;">
+        <line x1="55" y1="84" x2="25" y2="46" stroke="#FF4D00" stroke-width="2.2"/>
+        <line x1="55" y1="84" x2="85" y2="46" stroke="#FF4D00" stroke-width="2.2"/>
+      </g>
+      <line x1="55" y1="112" x2="44" y2="140" stroke="#FF4D00" stroke-width="2.2"/>
+      <line x1="55" y1="112" x2="66" y2="140" stroke="#FF4D00" stroke-width="2.2"/>
+      <line x1="44" y1="140" x2="34" y2="143" stroke="#FF4D00" stroke-width="2.2"/>
+      <line x1="66" y1="140" x2="76" y2="143" stroke="#FF4D00" stroke-width="2.2"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SECTION 10 — FOOTER
+═══════════════════════════════════ -->
+<footer>
+  <div class="ft-grid">
+    <div>
+      <div class="ft-logo">DARKY BANKS</div>
+      <p class="ft-tag">YOUR BODY. YOUR RULES.</p>
+    </div>
+    <div class="ft-col">
+      <h4>Menu</h4>
+      <ul>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#testimonial">Transformations</a></li>
+        <li><a href="#no-excuses">About</a></li>
+        <li><a href="#programs">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Social</h4>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">YouTube</a></li>
+        <li><a href="#">TikTok</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <p>© 2026 Darky Banks. All rights reserved.</p>
+    <p style="color:var(--accent);font-family:var(--h);letter-spacing:2px;font-size:.78rem;">YOUR BODY. YOUR RULES.</p>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════
+     SCRIPTS — jsDelivr (per skill)
+════════════════════════════════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/Draggable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+
+<script>
+gsap.registerPlugin(ScrollTrigger, Draggable);
+
+/* ════════════════════════════════
+   LENIS — Momentum Scroll Physics (Skill §8)
+   duration:1.8, smoothWheel, wheelMultiplier, touchMultiplier
+════════════════════════════════ */
+const lenis = new Lenis({
+  duration: 1.8,
+  easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  smoothWheel: true,
+  wheelMultiplier: 0.8,
+  touchMultiplier: 1.5,
+});
+
+function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+requestAnimationFrame(raf);
+lenis.on('scroll', ScrollTrigger.update);
+
+// Anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -80 }); }
+  });
+});
+
+/* ════════════════════════════════
+   SCROLL PROGRESS BAR (Skill — PAGE ELEMENTS)
+   2px fixed right edge, accent colour, glow dot
+════════════════════════════════ */
+const spFill = document.getElementById('sp-fill');
+const spDot  = document.getElementById('sp-dot');
+
+lenis.on('scroll', ({ progress }) => {
+  const pct = progress * 100;
+  spFill.style.height = pct + '%';
+  spDot.style.top     = pct + '%';
+});
+
+/* ════════════════════════════════
+   CURSOR — dot + ring with lerp lag (Skill — CUSTOM CURSOR)
+════════════════════════════════ */
+const cDot  = document.getElementById('c-dot');
+const cRing = document.getElementById('c-ring');
+let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+let rx = mx, ry = my;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  gsap.to(cDot, { x: mx, y: my, duration: 0.08, ease: 'none' });
+});
+
+(function loopRing() {
+  rx += (mx - rx) * 0.11;
+  ry += (my - ry) * 0.11;
+  gsap.set(cRing, { x: rx, y: ry });
+  requestAnimationFrame(loopRing);
+})();
+
+// Scale ring on interactive elements
+document.querySelectorAll('a, button, .stk, .c-arr, .c-dot').forEach(el => {
+  el.addEventListener('mouseenter', () => gsap.to(cRing, { scale: 1.7, duration: .3 }));
+  el.addEventListener('mouseleave', () => gsap.to(cRing, { scale: 1,   duration: .3 }));
+});
+
+/* ════════════════════════════════
+   CURSOR BLOB — Stripe pattern (Skill §2)
+   Large orange radial glow, power2.out, duration 1.2
+════════════════════════════════ */
+const blob = document.getElementById('blob');
+document.addEventListener('mousemove', e => {
+  gsap.to(blob, {
+    x: e.clientX - blob.offsetWidth  / 2,
+    y: e.clientY - blob.offsetHeight / 2,
+    duration: 1.2,
+    ease: 'power2.out',
+  });
+});
+
+/* ════════════════════════════════
+   NAV SCROLL
+════════════════════════════════ */
+const nav = document.getElementById('nav');
+lenis.on('scroll', ({ scroll }) => nav.classList.toggle('scrolled', scroll > 60));
+
+/* ════════════════════════════════
+   MOBILE MENU
+════════════════════════════════ */
+const hbg = document.getElementById('hbg');
+const mobMenu = document.getElementById('mob-menu');
+const mobOvl  = document.getElementById('mob-overlay');
+function openMob()  { mobMenu.classList.add('open');    mobOvl.style.display = 'block'; hbg.classList.add('open');    lenis.stop(); }
+function closeMob() { mobMenu.classList.remove('open'); mobOvl.style.display = 'none';  hbg.classList.remove('open'); lenis.start(); }
+hbg.addEventListener('click', () => mobMenu.classList.contains('open') ? closeMob() : openMob());
+mobOvl.addEventListener('click', closeMob);
+document.querySelectorAll('.mob-link, .mob-btn').forEach(a => a.addEventListener('click', closeMob));
+
+/* ════════════════════════════════
+   HERO — Character Split (manual, mirrors SplitText pattern)
+   yPercent:100, rotateX:90, expo.out, stagger:0.025
+   Energy/Sports speed = 0.8s (Skill — ANIMATION SPEED BY BRAND)
+════════════════════════════════ */
+const hlEl = document.getElementById('hero-hl');
+const lines = ['YOUR BODY.', 'YOUR RULES.'];
+hlEl.innerHTML = lines.map(line =>
+  `<span class="hl-line">` +
+  [...line].map(c =>
+    `<span class="hl-char">${c === ' ' ? '&nbsp;' : c}</span>`
+  ).join('') +
+  `</span>`
+).join('');
+
+/* ════════════════════════════════
+   MAGNETIC BUTTONS (Skill — MAGNETIC BUTTON)
+   x/y * 0.3, elastic.out on leave
+════════════════════════════════ */
+document.querySelectorAll('.btn-pri, .nav-btn, .c-btn').forEach(btn => {
+  btn.addEventListener('mousemove', e => {
+    const r  = btn.getBoundingClientRect();
+    const cx = r.left + r.width  / 2;
+    const cy = r.top  + r.height / 2;
+    gsap.to(btn, {
+      x: (e.clientX - cx) * 0.3,
+      y: (e.clientY - cy) * 0.3,
+      duration: 0.3,
+      ease: 'power2.out',
+    });
+  });
+  btn.addEventListener('mouseleave', () => {
+    gsap.to(btn, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1, 0.4)' });
+  });
+});
+
+/* ════════════════════════════════
+   SECTION REVEALS — DEPTH ENTRANCE (Skill §3)
+   Section titles: z:-100 + opacity:0 → 0
+   Labels: x:-60 + z:-30 (slide with depth §5)
+   Body text: y:52 + opacity:0
+════════════════════════════════ */
+// Depth entrance for all section titles
+document.querySelectorAll('.sec-ttl').forEach(el => {
+  gsap.fromTo(el,
+    { z: -100, opacity: 0 },
+    {
+      z: 0, opacity: 1,
+      duration: 0.8, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 84%', toggleActions: 'play none none none' },
+    }
+  );
+});
+
+// Slide with depth for labels
+document.querySelectorAll('.sec-lbl, .tst-lbl').forEach(el => {
+  gsap.fromTo(el,
+    { x: -60, z: -30, opacity: 0 },
+    {
+      x: 0, z: 0, opacity: 1,
+      duration: 0.7, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 86%', toggleActions: 'play none none none' },
+    }
+  );
+});
+
+// Standard y reveals for body text + video
+['.sec-sub', '.vid-ph'].forEach(sel => {
+  document.querySelectorAll(sel).forEach((el, i) => {
+    gsap.fromTo(el,
+      { y: 52, opacity: 0 },
+      {
+        y: 0, opacity: 1, duration: 0.8, ease: 'power3.out',
+        delay: i * 0.1,
+        scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' },
+      }
+    );
+  });
+});
+
+/* ════════════════════════════════
+   TESTIMONIAL — Rotate In (Skill §7)
+   rotateY:25 + opacity:0 → 0
+   perspective on parent already set in CSS
+════════════════════════════════ */
+gsap.fromTo('#quote-txt',
+  { rotateY: 25, opacity: 0 },
+  {
+    rotateY: 0, opacity: 1,
+    duration: 1.0, ease: 'power3.out',
+    scrollTrigger: { trigger: '#quote-txt', start: 'top 80%', toggleActions: 'play none none none' },
+  }
+);
+gsap.fromTo('#quote-auth',
+  { y: 24, opacity: 0 },
+  {
+    y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', delay: 0.15,
+    scrollTrigger: { trigger: '#quote-txt', start: 'top 80%', toggleActions: 'play none none none' },
+  }
+);
+// Scale bloom for badge (Skill §6)
+gsap.to('#tst-badge', {
+  opacity: 1, scale: 1,
+  duration: 0.6, ease: 'back.out(1.7)', delay: 0.3,
+  scrollTrigger: { trigger: '#tst-badge', start: 'top 85%', toggleActions: 'play none none none' },
+});
+gsap.set('#tst-badge', { scale: 0.7 });
+
+gsap.fromTo('.ba-wrap',
+  { y: 40, opacity: 0 },
+  {
+    y: 0, opacity: 1, duration: 0.8, ease: 'power3.out',
+    scrollTrigger: { trigger: '.ba-wrap', start: 'top 88%', toggleActions: 'play none none none' },
+  }
+);
+
+/* ════════════════════════════════
+   MISSION TEXT — word reveal with rotateX (upgraded from skill)
+   translateY(105%) + rotateX(45deg) → 0
+   Pinned scrub timeline
+════════════════════════════════ */
+const wordInners = document.querySelectorAll('.w-inner');
+const missionSec = document.getElementById('mission');
+
+const mTL = gsap.timeline({
+  scrollTrigger: {
+    trigger: missionSec,
+    pin:     '.mission-sticky',
+    start:   'top top',
+    end:     'bottom bottom',
+    scrub:   0.7,
+  }
+});
+
+wordInners.forEach((w, i) => {
+  mTL.to(w,
+    { y: '0%', rotateX: 0, opacity: 1, duration: 0.6, ease: 'power2.out' },
+    i * 0.2
+  );
+});
+
+/* ════════════════════════════════
+   STICKER HOVER (elastic return)
+════════════════════════════════ */
+document.querySelectorAll('.stk').forEach(s => {
+  const base = parseFloat(s.getAttribute('data-br')) || 0;
+  gsap.set(s, { rotation: base });
+  s.addEventListener('mouseenter', () => gsap.to(s, { rotation: base + 16, scale: 1.12, duration: .3,  ease: 'power2.out' }));
+  s.addEventListener('mouseleave', () => gsap.to(s, { rotation: base,      scale: 1,    duration: .55, ease: 'elastic.out(1,.5)' }));
+});
+
+/* ════════════════════════════════
+   PROGRAMS — Card Stack
+   Entrance: 3D flip rotateY:90→0 (Skill §2 — 3D CARD FLIP)
+   Tilt: mousemove rotateX/rotateY * 0.05 (Skill — CARD TILT)
+   Drag/swipe to switch cards
+════════════════════════════════ */
+const cards = Array.from(document.querySelectorAll('.p-card'));
+const N     = cards.length;
+let active  = 0;
+
+function cardPos(rel) {
+  const map = {
+     0:  { x:   0, rot:  0,  scale: 1,    z: N,   opacity: 1   },
+     1:  { x: 145, rot: 10,  scale: .94,  z: N-1, opacity: .82 },
+    '-1':{ x:-145, rot:-10,  scale: .94,  z: N-1, opacity: .82 },
+     2:  { x: 205, rot: 18,  scale: .87,  z: N-2, opacity: .55 },
+    '-2':{ x:-205, rot:-18,  scale: .87,  z: N-2, opacity: .55 },
+  };
+  const key = Math.max(-2, Math.min(2, rel));
+  return map[key] || map['-2'];
+}
+
+function setCards(anim = true) {
+  cards.forEach((c, i) => {
+    let rel = ((i - active) % N + N) % N;
+    if (rel > N / 2) rel -= N;
+    const p = cardPos(rel);
+    const fn = anim ? gsap.to : gsap.set;
+    fn(c, { x: p.x, rotation: p.rot, scale: p.scale, zIndex: p.z, opacity: p.opacity,
+            duration: anim ? .65 : 0, ease: 'power3.out' });
+  });
+  document.querySelectorAll('.c-dot').forEach((d, i) => d.classList.toggle('on', i === active));
+
+  // Stagger up 3D for active card benefits (Skill §4)
+  const activeCard = cards.find(c => parseInt(c.getAttribute('data-idx')) === active);
+  if (activeCard && anim) {
+    const items = activeCard.querySelectorAll('.c-bens li');
+    gsap.fromTo(items,
+      { y: 50, rotateX: 15, opacity: 0 },
+      { y: 0,  rotateX: 0,  opacity: 1, duration: 0.6, ease: 'power3.out', stagger: 0.1, delay: 0.25 }
+    );
+  }
+}
+
+// Set stack positions, then set rotateY:90 ready for flip entrance
+setCards(false);
+gsap.set(cards, { rotateY: 90 });
+
+// 3D Card flip on scroll enter (Skill §2)
+ScrollTrigger.create({
+  trigger: '#card-stage',
+  start: 'top 78%',
+  once: true,
+  onEnter: () => {
+    gsap.to(cards, {
+      rotateY: 0,
+      duration: 0.8,
+      ease: 'power3.out',
+      stagger: 0.15,
+      onComplete: () => {
+        // Animate benefits of initial active card
+        const first = cards.find(c => parseInt(c.getAttribute('data-idx')) === 0);
+        if (first) {
+          gsap.fromTo(first.querySelectorAll('.c-bens li'),
+            { y: 50, rotateX: 15, opacity: 0 },
+            { y: 0, rotateX: 0, opacity: 1, duration: 0.6, ease: 'power3.out', stagger: 0.1 }
+          );
+        }
+      }
+    });
+  },
+});
+
+// Card tilt on mousemove (Skill — CARD TILT)
+cards.forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = e.clientX - r.left  - r.width  / 2;
+    const y = e.clientY - r.top   - r.height / 2;
+    gsap.to(card, { rotateY: x * 0.05, rotateX: -y * 0.05, duration: 0.3, ease: 'power2.out' });
+  });
+  card.addEventListener('mouseleave', () => {
+    gsap.to(card, { rotateY: 0, rotateX: 0, duration: 0.5, ease: 'power2.out' });
+  });
+});
+
+// Card navigation
+document.getElementById('c-next').addEventListener('click', () => { active = (active + 1) % N; setCards(); });
+document.getElementById('c-prev').addEventListener('click', () => { active = (active - 1 + N) % N; setCards(); });
+document.querySelectorAll('.c-dot').forEach((d, i) => d.addEventListener('click', () => { active = i; setCards(); }));
+
+// Drag/swipe
+let dragX0 = 0, dragging = false;
+const stage = document.getElementById('card-stage');
+stage.addEventListener('mousedown',  e => { dragX0 = e.clientX; dragging = true; });
+stage.addEventListener('touchstart', e => { dragX0 = e.touches[0].clientX; dragging = true; }, { passive: true });
+document.addEventListener('mouseup', e => {
+  if (!dragging) return; dragging = false;
+  const dx = e.clientX - dragX0;
+  if (Math.abs(dx) > 55) { active = dx < 0 ? (active+1)%N : (active-1+N)%N; setCards(); }
+});
+document.addEventListener('touchend', e => {
+  if (!dragging) return; dragging = false;
+  const dx = e.changedTouches[0].clientX - dragX0;
+  if (Math.abs(dx) > 55) { active = dx < 0 ? (active+1)%N : (active-1+N)%N; setCards(); }
+}, { passive: true });
+
+// Scale bloom on c-btn (Skill §6)
+ScrollTrigger.create({
+  trigger: '#card-stage',
+  start: 'top 78%',
+  once: true,
+  onEnter: () => {
+    gsap.set('.c-btn', { scale: 0.7, opacity: 0 });
+    gsap.to('.c-btn', { scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(1.7)', stagger: 0.1, delay: 0.6 });
+  }
+});
+
+/* ════════════════════════════════
+   RESULTS — OBYS Giant Number Reveal (Skill §4)
+   clipPath: inset(100% 0%) → inset(0% 0%)
+   r-item rows fade + translate up
+════════════════════════════════ */
+['#r1','#r2','#r3'].forEach((id, i) => {
+  const item = document.querySelector(id);
+  const num  = item.querySelector('.r-num');
+
+  // Row reveal
+  gsap.to(item, {
+    opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', delay: i * 0.14,
+    scrollTrigger: { trigger: item, start: 'top 82%', toggleActions: 'play none none none' },
+  });
+
+  // OBYS number clip reveal
+  gsap.to(num, {
+    clipPath: 'inset(0% 0% 0% 0%)',
+    duration: 0.9,
+    ease: 'power4.out',
+    delay: i * 0.14,
+    scrollTrigger: { trigger: item, start: 'top 82%', toggleActions: 'play none none none' },
+  });
+});
+
+/* ════════════════════════════════
+   HERO LOTTIE FIGHTERS — two pills, same fencing.json, offset playback
+   pill-left  (orange bg): figures → #0A0A0A for contrast
+   pill-right (dark bg):   figures → #FF4D00
+   anim2 starts 30 frames ahead so fighters move out of sync
+════════════════════════════════ */
+function makeRecolor(figureColor) {
+  return function recolor(el) {
+    ['fill', 'stroke'].forEach(attr => {
+      const val = el.getAttribute(attr);
+      if (!val) return;
+      if (val.includes('231') && val.includes('148')) el.setAttribute(attr, figureColor);
+      else if (val.includes('35,0') || val.includes('35, 0')) el.setAttribute(attr, '#0A0A0A');
+    });
+    ['fill', 'stroke'].forEach(prop => {
+      const s = el.style[prop];
+      if (!s) return;
+      if (s.includes('231') && s.includes('148')) el.style[prop] = figureColor;
+      else if (s.includes('35,0') || s.includes('35, 0')) el.style[prop] = '#0A0A0A';
+    });
+  };
+}
+
+function attachRecolor(containerId, figureColor) {
+  const container = document.getElementById(containerId);
+  const recolor = makeRecolor(figureColor);
+  container.querySelectorAll('*').forEach(recolor);
+  new MutationObserver(mutations => {
+    mutations.forEach(m => {
+      m.addedNodes.forEach(node => {
+        if (node.nodeType === 1) {
+          recolor(node);
+          node.querySelectorAll && node.querySelectorAll('*').forEach(recolor);
+        }
+      });
+      if (m.type === 'attributes' && m.target) recolor(m.target);
+    });
+  }).observe(container, { subtree: true, childList: true, attributes: true, attributeFilter: ['fill', 'stroke', 'style'] });
+}
+
+const anim2 = lottie.loadAnimation({
+  container: document.getElementById('lottie-fighter-2'),
+  renderer: 'svg',
+  loop: true,
+  autoplay: true,
+  path: './fencing.json'
+});
+
+anim2.addEventListener('DOMLoaded', () => {
+  anim2.goToAndPlay(30, true);
+  attachRecolor('lottie-fighter-2', '#FF4D00');
+});
+
+/* ════════════════════════════════
+   CTA — Depth entrance + Scale bloom
+════════════════════════════════ */
+gsap.fromTo('#cta-ttl',
+  { z: -100, opacity: 0 },
+  {
+    z: 0, opacity: 1, duration: 0.8, ease: 'power3.out',
+    scrollTrigger: { trigger: '#cta-ttl', start: 'top 80%', toggleActions: 'play none none none' },
+  }
+);
+gsap.fromTo('#cta-sub',
+  { y: 36, opacity: 0 },
+  {
+    y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', delay: 0.15,
+    scrollTrigger: { trigger: '#cta-sub', start: 'top 84%', toggleActions: 'play none none none' },
+  }
+);
+// Scale bloom on CTA button (Skill §6)
+gsap.set('#cta-btn', { scale: 0.7 });
+gsap.to('#cta-btn', {
+  opacity: 1, scale: 1,
+  duration: 0.6, ease: 'back.out(1.7)', delay: 0.3,
+  scrollTrigger: { trigger: '#cta-btn', start: 'top 86%', toggleActions: 'play none none none' },
+});
+
+/* ════════════════════════════════
+   PAGE TRANSITION SYSTEM
+   transitionIn:  balls expand to cover screen
+   transitionOut: balls contract to reveal page
+   On load → transitionOut (uncover)
+   On nav link click → transitionIn → navigate
+════════════════════════════════ */
+const tBalls = document.querySelectorAll('.t-ball');
+
+function transitionIn(callback) {
+  // Black (0) → Orange (1) → White (2)
+  gsap.timeline()
+    .set(tBalls, { scale: 0 })
+    .to(tBalls[0], { scale: 1, duration: 0.3, ease: 'power2.in' })
+    .to(tBalls[1], { scale: 1, duration: 0.3, ease: 'power2.in' }, '-=0.15')
+    .to(tBalls[2], { scale: 1, duration: 0.3, ease: 'power2.in', onComplete: callback }, '-=0.15');
+}
+
+function transitionOut() {
+  // White (2) → Orange (1) → Black (0)
+  gsap.timeline()
+    .to(tBalls[2], { scale: 0, duration: 0.3, ease: 'power2.out' })
+    .to(tBalls[1], { scale: 0, duration: 0.3, ease: 'power2.out' }, '-=0.15')
+    .to(tBalls[0], { scale: 0, duration: 0.3, ease: 'power2.out' }, '-=0.15');
+}
+
+// On page load — uncover with transition out, then reveal hero content
+window.addEventListener('load', () => {
+  gsap.set(tBalls, { scale: 1 });
+  setTimeout(() => {
+    transitionOut();
+    gsap.from('.hl-char', {
+      opacity: 0, yPercent: 100, rotateX: 90,
+      stagger: 0.025, duration: 0.65, ease: 'expo.out',
+      transformOrigin: '50% 100%', delay: 0.5,
+    });
+    gsap.to('#hero-sub', { opacity: 1, duration: 0.6, ease: 'power3.out', delay: 0.9 });
+    gsap.to('#hero-cta', { opacity: 1, duration: 0.5, ease: 'power3.out', delay: 1.1 });
+    gsap.to('#hero-btn', { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.7)', delay: 1.15 });
+  }, 100);
+});
+
+// On nav link clicks — cover then navigate
+document.querySelectorAll('a[href]').forEach(link => {
+  const href = link.getAttribute('href');
+  if (href && !href.startsWith('#') && !href.startsWith('http') && !href.startsWith('mailto')) {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      transitionIn(() => { window.location.href = href; });
+    });
+  }
+});
+
+</script>
+</body>
+</html>
